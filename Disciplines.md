@@ -1,6 +1,6 @@
-# 08. ISCE3 を支える学問分野
+# ISCE3 を支える学問分野
 
-[06 SAR / InSAR](06-SAR) が「用語の意味」なのに対し、ここは
+[[SAR / InSAR の用語|Synthetic-Aperture-Radar]] が「用語の意味」なのに対し、ここは
 **「これは何の学問なのか / どこを勉強すれば分かるようになるのか」**を置く。
 
 > ⚠️ この章は分野の一般知識に基づく。ISCE3 の実装で裏を取ったものには
@@ -74,7 +74,7 @@ ISCE3 のコードもほぼ全体がこの構図に沿っている。
 ### 信号処理 (signal processing)
 
 **合成開口そのもの。** 飛びながら集めた信号を束ねて、
-巨大なアンテナがあったかのように解像度を上げる（→ [06](06-SAR)）。
+巨大なアンテナがあったかのように解像度を上げる（→ [[SAR（合成開口レーダ）|Synthetic-Aperture-Radar]]）。
 
 レンジ方向とアジマス方向でそれぞれ圧縮（マッチドフィルタ）をかけるのが基本形。
 FFT が大量に走るため、ISCE3 が C++ / CUDA で書かれ、
@@ -119,7 +119,7 @@ ISCE3 はその手前（解釈可能な干渉画像を作るところ）まで�
 cm を測る InSAR ではこの遅れが誤差になる。
 
 **「地面が動いた」と「大気のせいでそう見えた」を区別する**のが課題で、
-ISCE3 の `atmosphere` / `splitspectrum` / `solid_earth_tides` が対応する（→ [06](06-SAR)）。
+ISCE3 の `atmosphere` / `splitspectrum` / `solid_earth_tides` が対応する（→ [[大気・電離層・潮汐の補正|Atmospheric-Corrections]]）。
 
 ### 地理情報科学 (GIS)
 
@@ -156,3 +156,11 @@ ISCE3 に手を入れる目的なら、**まず観測幾何**（レンジ・ア�
 レーダ座標と地図座標の関係）を押さえるのが近道。
 今日の試運転で触ったのはちょうどこの層で、
 上位の合成開口処理も下位の補正も、この座標の上に乗っている。
+
+## 関連ページ
+
+- [[SAR（合成開口レーダ）|Synthetic-Aperture-Radar]]
+- [[座標系|Coordinate-Systems]]
+- [[rdr2geo / geo2rdr|Rdr2geo-Geo2rdr]]
+- [[大気・電離層・潮汐の補正|Atmospheric-Corrections]]
+- [[ISCE3 のサブモジュール|ISCE3-Submodules]]
