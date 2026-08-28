@@ -4,7 +4,7 @@ NASA JPL の InSAR / SAR 処理ライブラリ **ISCE3** を触るための用�
 
 各ジャンルをクリックすると開きます。
 
-> 🗺️ **[ドキュメントマップ](Documentation-Map)** — 全42ページが実際にどう繋がっているかの図。
+> 🗺️ **[ドキュメントマップ](Documentation-Map)** — 全44ページが実際にどう繋がっているかの図。
 > どこから読むか迷ったとき、どのページが孤立しているかを見たいときはこちら。
 
 > 📌 **表記の約束** — ISCE3 の実装や実行で裏を取ったものには **「確認済み」** と書いてある。
@@ -43,9 +43,11 @@ NASA JPL の InSAR / SAR 処理ライブラリ **ISCE3** を触るための用�
 <details>
 <summary><b>NISAR</b> — ミッションとプロダクト、実データの取得</summary>
 
+- **[処理レベルの連鎖](Processing-Chain)** - **ISCE3は画像を「作る」側**・生データ→RSLC→GSLC/GCOV/干渉画像・**Rはレーダ座標/Gは地図座標**・答え合わせのやり方
 - **[NISAR ミッション](NISAR-Mission)** - NASAとISROの共同SARミッション・ADT/SDS/QAの役割分担
 - **[NISAR のプロダクト](NISAR-Products)** - RSLC/GSLC/GCOV/GUNWなど階層ごとの中身と画素間隔
 - **[NISAR データの取得](NISAR-Data-Access)** - Earthdata Searchでの探し方・受け取り方3通り・詰まったときのEarthdata Forum
+- **[granule の命名規則](Granule-Naming)** - 長いファイル名の読み方・**帯域モードと偏波の対応**・`_P_`は部分フレームで数分の1・サイズの実測
 
 </details>
 
@@ -137,6 +139,8 @@ NASA JPL の InSAR / SAR 処理ライブラリ **ISCE3** を触るための用�
 <details>
 <summary>クリックで開閉</summary>
 
+- 2026-08-28: **[処理レベルの連鎖](Processing-Chain)** と **[granule の命名規則](Granule-Naming)** を追加（「ISCE3が画像解析で何をやるのか」が既存ページに無かったため。図を2枚追加）
+- 2026-08-28: [NISAR のプロダクト](NISAR-Products)を正本にし、[NISAR データの取得](NISAR-Data-Access)と二重に持っていたプロダクト表を解消。検索APIでの取得手順を**検証済みとして**追記
 - 2026-08-27: ドキュメントマップを追加（全42ページの相互リンクを実測。ジャンルをまたぐ12本を2枚に分け、図から落とした2本を本文で補完）
 - 2026-08-27: 用語集を8章立てから**1ページ1概念の42ページ**に再編（章どうしのリンクを実測したところ3本しかなく、章立ての粒度が粗すぎたため）
 - 2026-08-27: NISARデータの取得手順を追加（Earthdata Search / Earthdata Forum・**未検証**）
