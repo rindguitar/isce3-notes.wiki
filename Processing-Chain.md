@@ -1,7 +1,8 @@
 # 処理レベルの連鎖
 
-> ⚠️ 各段の名前とファイル名は**確認済み**（後述）。各処理が中で何をしているかは
-> 分野の一般知識に基づく。ソースは読んでいない。
+> ✅ **連鎖の各段は ISCE3 のソースで裏を取ってある**（確認済み: 2026-08-28）。
+> どのワークフローが何を入力に取り、何を出すかは、runconfig の既定値と
+> 各ワークフローの import から確認した。信号処理の中身までは追っていない。
 
 ## ISCE3 は「画像を解析する」ライブラリではない
 
@@ -32,8 +33,8 @@ flowchart TB
     RSLC -->|"insar.py"| IFG
 ```
 
-**矢印のラベルは実在するファイル名**（確認済み: 2026-08-28、
-`~/isce3/python/packages/nisar/workflows/` のディレクトリ一覧。中身は読んでいない）。
+**矢印のラベルは実在するワークフローのファイル名**で、
+`~/isce3/python/packages/nisar/workflows/` にある。
 
 ### 🔑 R で始まる = レーダ座標、G で始まる = 地図座標
 
@@ -54,8 +55,27 @@ R → G の変換が[[ジオコーディング|Geocoding]]で、ISCE3 の中核�
 | **gslc / gcov** | RSLC → GSLC / GCOV | 地形データを使い、レーダ座標の画素を地図の格子へ取り直す |
 | **insar** | RSLC × 2 → 干渉画像 | 2 回の観測の**位相差**をとり、地面がどれだけ動いたかを出す |
 
+### 入出力の裏取り（確認済み: 2026-08-28）
+
+| 主張 | 根拠 |
+|---|---|
+| focus は生データを読んで RSLC を書く | `focus.py` が `nisar.products.readers.Raw` の `Raw` / `open_rrsd` を import し、`nisar.products.writers` の `SLC` を import している |
+| gcov の入力は RSLC | `share/nisar/defaults/gcov.yaml` に `# REQUIRED - One NISAR L1 RSLC formatted HDF5 file` と明記。`gcov.py` も `from nisar.products.readers import SLC` |
+| gcov には地形データが要る | 同じ runconfig に `# REQUIRED - Digital elevation model` |
+| insar は RSLC を 2 枚取る | `share/nisar/defaults/insar.yaml` に `reference_rslc_file` と `secondary_rslc_file` |
+| GCOV は共分散を出す | `GcovWriter.py` に `"List of processed covariance terms"`、`fullcovariance` の分岐 |
+
 `focus` という名前は SAR の分野で「生データを画像化する」ことを指す定訳
 （*focusing*）。同じ意味で「圧縮 (compression)」とも呼ぶ。
+
+### 出力範囲は絞れる
+
+`gcov.yaml` の `processing.geocode` に `top_left` / `bottom_right`（出力 EPSG の座標系で
+指定）、`output_posting`（周波数 A / B ごとの画素間隔）、`x_snap` / `y_snap` がある。
+
+**大きい RSLC でも、地図座標で窓を切って一部だけ処理できる**（確認済み: 2026-08-28）。
+日本上空のように 1 シーン 14 GB を超える場合はこれが要る。
+ブロックサイズも `min_block_size` / `max_block_size` で制御できる。
 
 ## なぜレーダ座標のままではだめか
 
@@ -105,6 +125,14 @@ flowchart LR
 
 **GCOV は ISCE3 の出力であって入力ではない。** だから GCOV だけ落としても
 中身を眺めるだけで終わる。動かすなら入口である **RSLC** が要る。
+runconfig にも入力はそう書かれている（確認済み: 2026-08-28）。
+
+```yaml
+# share/nisar/defaults/gcov.yaml
+input_file_group:
+    # REQUIRED - One NISAR L1 RSLC formatted HDF5 file
+    input_file_path:
+```
 
 そのうえで同じシーンの公式 GCOV も持っておくと:
 

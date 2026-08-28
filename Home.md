@@ -21,7 +21,7 @@ NASA JPL の InSAR / SAR 処理ライブラリ **ISCE3** を触るための用�
 - **[SLC（Single Look Complex）](SLC)** - 1画素が複素数の基本画像・振幅と位相・位相が距離を持つ理由
 - **[InSAR（干渉 SAR）](InSAR-Interferometry)** - 2回の観測の位相差から地殻変動を測る・干渉画像とフリンジ・コヒーレンス
 - **[位相アンラッピング](Phase-Unwrapping)** - 0〜2πに折り返す位相を連続値に戻す・InSARで最難の工程・SNAPHU
-- **[偏波（polarization）](Polarization)** - HH/HV/VH/VVの組み合わせ・地表の性質推定・PolSAR
+- **[偏波（polarization）](Polarization)** - HH/HV/VH/VVと**円偏波を含む8通り**・地表の性質推定・`polsar`は対称化のみ
 - **[大気・電離層・潮汐の補正](Atmospheric-Corrections)** - 「地面が動いた」と「大気でそう見えた」の区別・split-spectrum
 
 </details>
@@ -54,7 +54,7 @@ NASA JPL の InSAR / SAR 処理ライブラリ **ISCE3** を触るための用�
 <details>
 <summary><b>ISCE3 と学問分野</b> — 何でできていて、どの学問に立っているか</summary>
 
-- **[ISCE3 のサブモジュールとライセンス](ISCE3-Submodules)** - 22モジュールの役割・Apache 2.0・輸出管理（EAR99 NLR）
+- **[ISCE3 のサブモジュールとライセンス](ISCE3-Submodules)** - 22モジュールの役割を**実装で確認**・`Topo.h`がrdr2geoの実体・Apache 2.0・輸出管理（EAR99 NLR）
 - **[ISCE3 を支える学問分野](Disciplines)** - 測地学/信号処理/軌道力学ほか・工程と分野の対応・どこから勉強するか
 
 </details>
@@ -139,6 +139,8 @@ NASA JPL の InSAR / SAR 処理ライブラリ **ISCE3** を触るための用�
 <details>
 <summary>クリックで開閉</summary>
 
+- 2026-08-28: **`~/isce3` のソース読み取りが全面許可されたので、記述の裏取りを実施。**[ISCE3 のサブモジュール](ISCE3-Submodules)の「推測」表を実装ベースに置換（`polsar` は偏波処理一般ではなく対称化のみ、`atmosphere` は主に電離層、と判明）。[granule の命名規則](Granule-Naming)は命名テンプレートがソースにあり、**`PR` を「PROVISIONAL」と誤記していたのを修正**。[偏波](Polarization)に円偏波を追記（ISCE3 は 8 通りを受け付ける）
+- 2026-08-28: ドキュメントマップの「ISCE3 の中身」が**全結合になったため図を廃し表に置換**（`mermaid-guide.md` の「ほぼ全結合なら図にしない」に従った）
 - 2026-08-28: **[処理レベルの連鎖](Processing-Chain)** と **[granule の命名規則](Granule-Naming)** を追加（「ISCE3が画像解析で何をやるのか」が既存ページに無かったため。図を2枚追加）
 - 2026-08-28: [NISAR のプロダクト](NISAR-Products)を正本にし、[NISAR データの取得](NISAR-Data-Access)と二重に持っていたプロダクト表を解消。検索APIでの取得手順を**検証済みとして**追記
 - 2026-08-27: ドキュメントマップを追加（全42ページの相互リンクを実測。ジャンルをまたぐ12本を2枚に分け、図から落とした2本を本文で補完）
