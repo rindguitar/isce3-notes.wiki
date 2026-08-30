@@ -112,16 +112,44 @@ GCOV はその位相を捨てて強度の統計にしたもの。位相を持た
 
 ```mermaid
 flowchart LR
-    RSLC["レーダ座標の複素画像<br/>RSLC"]
+    IN["入力<br/>レーダ座標の複素画像 RSLC<br/>地形の高さ DEM"]
     MINE["自分が作った<br/>地図座標の後方散乱"]
     REF["公式が配布している<br/>地図座標の後方散乱"]
     DIFF["数値で比べる<br/>食い違えばバグの候補"]
 
-    RSLC -->|"手元の gcov.py で処理する"| MINE
-    RSLC -->|"同じシーンを取得する"| REF
+    IN -->|"手元の gcov.py で処理する"| MINE
+    IN -->|"公式のものを取得する"| REF
     MINE --> DIFF
     REF --> DIFF
 ```
+
+### ⚠️ 比べるのは「出力どうし」
+
+**入力と出力を並べて 3 つ比較するのではない。** RSLC も DEM も**入力**で、
+比べるのは自分の GCOV と公式の GCOV の 2 つだけ。
+
+| | 役割 | どこから |
+|---|---|---|
+| **RSLC** | 入力。処理の素材 | 配布元から取得 |
+| **DEM** | 入力。**地図座標へ貼り直すのに必須** | 配布元から取得 |
+| **公式 GCOV** | 正解 | 配布元から取得 |
+| **自分の GCOV** | 答案 | 手元で作る |
+
+図では入力 2 つを 1 つの箱にまとめてある（分けると線が交差するため）。
+実際には別のファイルで、runconfig の別の項目に書く。
+
+```yaml
+input_file_group:
+    # REQUIRED - One NISAR L1 RSLC formatted HDF5 file
+    input_file_path:
+dynamic_ancillary_file_group:
+    # REQUIRED - Digital elevation model
+    dem_file:
+```
+
+**DEM は公式が使ったものと同じにする。** 違う DEM を使うと、差が出たときに
+「DEM が違うから」なのか「ISCE3 がおかしいから」なのか切り分けられない
+（→ [[NISAR データの取得|NISAR-Data-Access]] の `NISAR_DEM`）。
 
 **GCOV は ISCE3 の出力であって入力ではない。** だから GCOV だけ落としても
 中身を眺めるだけで終わる。動かすなら入口である **RSLC** が要る。
@@ -150,3 +178,4 @@ input_file_group:
 - [[granule の命名規則|Granule-Naming]]
 - [[ジオコーディング|Geocoding]]
 - [[NISAR データの取得|NISAR-Data-Access]]
+- [[DEM（数値標高モデル）|DEM]]
