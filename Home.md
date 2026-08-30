@@ -4,7 +4,7 @@ NASA JPL の InSAR / SAR 処理ライブラリ **ISCE3** を触るための用�
 
 各ジャンルをクリックすると開きます。
 
-> 🗺️ **[ドキュメントマップ](Documentation-Map)** — 全45ページが実際にどう繋がっているかの実測。
+> 🗺️ **[ドキュメントマップ](Documentation-Map)** — 全47ページが実際にどう繋がっているかの実測。
 > どこから読むか迷ったとき、どのページが孤立しているかを見たいときはこちら。
 
 > 📌 **表記の約束** — ISCE3 の実装や実行で裏を取ったものには **「確認済み」** と書いてある。
@@ -37,6 +37,7 @@ NASA JPL の InSAR / SAR 処理ライブラリ **ISCE3** を触るための用�
 - **[レイオーバー / シャドウ](Layover-Shadow)** - 斜めから見ることによる地形の歪み・山頂が麓より手前に写る
 - **[軌道暦（FOE / NOE / MOE / POE）](Orbit-Ephemeris)** - 衛星がいつどこにいたかの記録・精度と待ち時間のトレードオフ・**実データは11点10秒間隔**
 - **[DEM（数値標高モデル）](DEM)** - 地形の高さがないと座標変換ができない理由
+- **[地形補正（RTC）と後方散乱の正規化](Radiometric-Terrain-Correction)** - 斜面による明るさの偏りを消す・beta0/sigma0/**gamma0**・平坦地では効果が見えない
 - **[ジオコーディング](Geocoding)** - レーダ座標を地図に貼り直す・**近距離ほど地上分解能が粗い**（実測付き）
 
 </details>
@@ -47,6 +48,7 @@ NASA JPL の InSAR / SAR 処理ライブラリ **ISCE3** を触るための用�
 - **[処理レベルの連鎖](Processing-Chain)** - **ISCE3は画像を「作る」側**・生データ→RSLC→GSLC/GCOV/干渉画像・**Rはレーダ座標/Gは地図座標**・答え合わせのやり方
 - **[NISAR ミッション](NISAR-Mission)** - NASAとISROの共同SARミッション・ADT/SDS/QAの役割分担
 - **[NISAR のプロダクト](NISAR-Products)** - RSLC/GSLC/GCOV/GUNWなど階層ごとの中身と画素間隔
+- **[runconfig（ワークフローの設定）](Runconfig)** - 既定値と上書きの二段構え・**プロダクトが自分の作られ方を埋め込んでいる**・出力範囲の絞り方
 - **[NISAR データの取得](NISAR-Data-Access)** - Earthdata Searchでの探し方・受け取り方3通り・詰まったときのEarthdata Forum
 - **[granule の命名規則](Granule-Naming)** - 長いファイル名の読み方・**帯域モードと偏波の対応**・`_P_`は部分フレームで数分の1・サイズの実測
 
@@ -140,6 +142,7 @@ NASA JPL の InSAR / SAR 処理ライブラリ **ISCE3** を触るための用�
 <details>
 <summary>クリックで開閉</summary>
 
+- 2026-08-30: **公式 GCOV の再現に成功**（有効画素マスク 100.0000% 一致、値の差は保存精度未満）。[runconfig](Runconfig) と [地形補正](Radiometric-Terrain-Correction) を新設。比較の過程で `referenceTerrainHeight` のジオコーディングが全 NaN になるバグを発見
 - 2026-08-30: **NISAR の実プロダクトを初めて取得。** ファイル名の全フィールドを実データの `identification` と照合し、[granule の命名規則](Granule-Naming)を実測ベースに格上げ。**軌道暦の種別だという推定は反証されたので訂正**。[軌道暦](Orbit-Ephemeris)を新設し、[NISAR データの取得](NISAR-Data-Access)に認証と EULA の関門を追記（図も差し替え）
 - 2026-08-28: **`~/isce3` のソース読み取りが全面許可されたので、記述の裏取りを実施。**[ISCE3 のサブモジュール](ISCE3-Submodules)の「推測」表を実装ベースに置換（`polsar` は偏波処理一般ではなく対称化のみ、`atmosphere` は主に電離層、と判明）。[granule の命名規則](Granule-Naming)は命名テンプレートがソースにあり、**`PR` を「PROVISIONAL」と誤記していたのを修正**。[偏波](Polarization)に円偏波を追記（ISCE3 は 8 通りを受け付ける）
 - 2026-08-28: ドキュメントマップの「ISCE3 の中身」が**全結合になったため図を廃し表に置換**（`mermaid-guide.md` の「ほぼ全結合なら図にしない」に従った）
