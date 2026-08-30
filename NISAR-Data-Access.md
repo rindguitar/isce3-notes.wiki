@@ -17,17 +17,17 @@ upstream の open issue 97 件のうち **約 40 件が NISAR プロダクトの
 ## 全体の流れ
 
 ```mermaid
-flowchart LR
-    EDL["Earthdata Login<br/>無料アカウント"]
-    SEARCH["Earthdata Search<br/>コレクションを絞る"]
-    GRAN["granule を選ぶ<br/>観測 1 シーン"]
-    DL["受け取る<br/>ダウンロード または S3"]
-    FORUM["Earthdata Forum<br/>詰まったら質問する"]
+flowchart TB
+    ACC["Earthdata Login<br/>アカウントを作る"]
+    APP["配布元アプリを認可し<br/>利用許諾に同意する"]
+    TOK["ユーザトークンを発行<br/>有効期間 60 日"]
+    FIND["granule を探す<br/>検索 API または asf_search"]
+    GET["取得する"]
 
-    EDL --> SEARCH
-    SEARCH --> GRAN
-    GRAN --> DL
-    SEARCH -.-> FORUM
+    ACC --> APP
+    APP --> TOK
+    TOK -->|"認証が要る"| GET
+    FIND -->|"認証は不要"| GET
 ```
 
 ## 前提: Earthdata Login
@@ -230,3 +230,4 @@ ISCE3 には `stage_dem.py` という取得用ワークフローもあるが、
 - [[granule の命名規則|Granule-Naming]]
 - [[DEM（数値標高モデル）|DEM]]
 - [[NISAR ミッション|NISAR-Mission]]
+- [[軌道暦|Orbit-Ephemeris]]
