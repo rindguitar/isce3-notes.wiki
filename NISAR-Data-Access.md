@@ -10,11 +10,9 @@ upstream の open issue 97 件のうち **約 40 件が NISAR プロダクトの
 
 データが手に入ると、この 40 件が射程に入る。
 
-> ⚠️ **検索までは検証済み。ダウンロードは未検証。**
-> 2026-08-28 に検索 API（CMR / `asf_search`）で実在する granule を引き、
-> **サイズ・位置・取得 URL まで確認した**（→ [下記](#入口-3-コマンドラインから探す確認済み)）。
-> ただし **実際にファイルを落としてはいない。** Earthdata Login のアカウントも未作成。
-> ブラウザ側の手順（入口 1）は公開ドキュメントを読んで整理したもので、こちらは未検証のまま。
+> ✅ **取得まで検証済み**（2026-08-30 に実際にダウンロードした）。
+> 検索・認証・取得・ISCE3 での読み込みまで一通り通っている。
+> ブラウザ側の手順（入口 1）だけは未検証のまま。
 
 ## 全体の流れ
 
@@ -122,6 +120,60 @@ granule 名が分かっていれば、対になる別プロダクトも 4 文字
 
 > ⚠️ **ダウンロードには `~/.netrc` に Earthdata の資格情報が要る。**
 > 検索は認証不要だが、取得は認証が要る。手元にはまだ `~/.netrc` が無い（確認済み）。
+
+## 認証（ここが唯一の関門）
+
+検索は認証不要。**ダウンロードだけ Earthdata Login が要る**（認証なしの GET は 401）。
+
+### ⚠️ アカウントを作るだけでは足りない
+
+いちばん引っかかるのがこれ。**配布元ごとにアプリの認可と利用許諾（EULA）への同意が別途要る。**
+
+`asf_search` はこの状態でも次のように言ってくるので、原因が分からなくなる。
+
+```
+ASFAuthenticationError: Invalid/Expired token passed
+```
+
+**トークンは有効なのにトークンのせいだと言われる。** 実際の応答はこう:
+
+```json
+{"status_code":403,
+ "error_description":"EULA Acceptance Failure",
+ "resolution_url":"https://urs.earthdata.nasa.gov/approve_app?client_id=BO_n7nTIlMljdvU6kRRB3g"}
+```
+
+`resolution_url` を開いて承認すれば通る。`BO_n7nTIlMljdvU6kRRB3g` は `asf_search` が
+使う ASF の client_id（`ASFSession().edl_client_id` で確認できる）。
+
+> `asf_search` はステータスコードも `error_description` も `resolution_url` も
+> 握り潰している。**改善提案の issue を立てる価値がある**（ISCE3 ではなく
+> [asf_search](https://github.com/asfadmin/Discovery-asf_search) 側）。
+
+### 資格情報の渡し方
+
+`asf_search` の認証は 3 通り（確認済み: 実装を参照）。
+
+| 方法 | 内容 |
+|---|---|
+| `auth_with_token(トークン)` | **推奨。** パスワードを保存せずに済み、失効させられる |
+| `auth_with_creds(ユーザ名, パスワード)` | 実行時に渡す |
+| `auth_with_cookiejar(cookies)` | 取得済み cookie を使い回す |
+
+`~/.netrc` はこれとは別枠で、`rebuild_auth()` 内でリダイレクト時に参照される
+補助経路。**必須ではない。**
+
+トークンは https://urs.earthdata.nasa.gov/user_tokens で発行する（JWT、有効期間 60 日）。
+
+### 実測（2026-08-30）
+
+| | |
+|---|---|
+| 速度 | **約 7 MB/s** |
+| RSLC 214 MB | 31 秒 |
+| GCOV 323 MB | 45 秒 |
+
+この速度なら 2.8 GB で約 7 分。
 
 ## いま何が取れるか（2026-08-27 時点）
 
