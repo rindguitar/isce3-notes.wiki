@@ -17,6 +17,41 @@
 「最適化を強めたら壊れた」は「最適化のバグ」よりも
 「もともと UB があって、たまたま動いていただけ」であることが多い。
 
+### ✅ 原因が確定した（2026-08-30）
+
+**推測は当たっていた。しかも UB の内容は、この節の冒頭に挙げた
+「未初期化の変数を読む」そのものだった。**
+
+upstream が 2026-08-24 に修正していた
+（`tests/cxx/isce3/geometry/geometry/geometry.cpp`）。
+
+```cpp
+-    double aztime, slantRange;
++    // aztime is used as the initial azimuth time guess, so it must be
++    // initialized to a value within the orbit's time span rather than left
++    // undefined.  It also needs to fall within the domain of the Doppler
++    // LUT2d, or the LUT2d must be configured to allow extrapolation.
++    // In this case, orbit.midTime() satisfies both constraints.
++    double aztime = orbit.midTime(), slantRange = 0.0;
+```
+
+`geo2rdr` は反復解法で、**`aztime` を初期値として受け取る**
+（→ [[rdr2geo / geo2rdr|Rdr2geo-Geo2rdr]]）。
+それが未初期化のまま渡っていた。
+
+- `-O0` では、たまたまスタック上に軌道の時間範囲内の値が残っていて収束した
+- `-O2` では別の値になり、収束しなかった
+
+**「テスト側のバグ」だった**点も見落としやすい。本体の実装ではなく、
+テストコードが初期値を用意していなかった。
+
+> **教訓**: 最適化レベルで結果が変わったら、まず**未初期化変数**を疑う。
+> UB の中でもいちばん頻度が高く、いちばん再現条件が不安定。
+
+同じ 2 コミットで `cxx/isce3/geometry/TopoLayers.cpp` の範囲外アクセスも
+直っている（要求されなかったレイヤの空 `valarray` に `&valarray[0]` していた）。
+**こちらも UB。**
+
 
 ## 最適化レベル
 

@@ -16,6 +16,9 @@ Expected equality of these values:
 [  FAILED  ] GeometryTest.GeoToRdr (3 ms)
 ```
 
+> この失敗自体は 2026-08-30 に解決済み（未初期化変数が原因。
+> → [[未定義動作と最適化|Undefined-Behavior]]）。以下は出力の読み方の例として残す。
+
 - `GeometryTest` が**テストスイート**、`GeoToRdr` が**テストケース**
 - `geometry.cpp:143` が失敗した場所
 - `Expected equality of these values` は「この 2 つが等しいはず」
