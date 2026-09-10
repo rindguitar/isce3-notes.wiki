@@ -39,6 +39,7 @@ NASA JPL の InSAR / SAR 処理ライブラリ **ISCE3** を触るための用�
 - **[DEM（数値標高モデル）](DEM)** - 地形の高さがないと座標変換ができない理由
 - **[地形補正（RTC）と後方散乱の正規化](Radiometric-Terrain-Correction)** - 斜面による明るさの偏りを消す・beta0/sigma0/**gamma0**・平坦地では効果が見えない
 - **[ジオコーディング](Geocoding)** - レーダ座標を地図に貼り直す・**近距離ほど地上分解能が粗い**（実測付き）
+- **[参照地形高（referenceTerrainHeight）](Reference-Terrain-Height)** - ジオコーディングが使う基準標高・**レーダ座標の1次元LUTを地図座標の2次元レイヤへ**・将来は2次元格納へ移行予定
 
 </details>
 
@@ -142,6 +143,7 @@ NASA JPL の InSAR / SAR 処理ライブラリ **ISCE3** を触るための用�
 <details>
 <summary>クリックで開閉</summary>
 
+- 2026-09-10: **[参照地形高](Reference-Terrain-Height)を新設。** 製品仕様が「レーダ座標の1次元」と「地図座標の2次元」を `shape` で書き分けていることを確認した（`sourceDataDopplerCentroidTimeLength` と `dopplerCentroidShape`）。ISCE3 に2次元で書く経路は存在せず、**現在の実データは 100% 1 次元**。「2次元化」が①地図座標へ貼る話と②格納形式の話の2つを指すため、分けて記述した
 - 2026-08-30: **公式 GCOV の再現に成功**（有効画素マスク 100.0000% 一致、値の差は保存精度未満）。[runconfig](Runconfig) と [地形補正](Radiometric-Terrain-Correction) を新設。比較の過程で `referenceTerrainHeight` のジオコーディングが全 NaN になるバグを発見
 - 2026-08-30: **NISAR の実プロダクトを初めて取得。** ファイル名の全フィールドを実データの `identification` と照合し、[granule の命名規則](Granule-Naming)を実測ベースに格上げ。**軌道暦の種別だという推定は反証されたので訂正**。[軌道暦](Orbit-Ephemeris)を新設し、[NISAR データの取得](NISAR-Data-Access)に認証と EULA の関門を追記（図も差し替え）
 - 2026-08-28: **`~/isce3` のソース読み取りが全面許可されたので、記述の裏取りを実施。**[ISCE3 のサブモジュール](ISCE3-Submodules)の「推測」表を実装ベースに置換（`polsar` は偏波処理一般ではなく対称化のみ、`atmosphere` は主に電離層、と判明）。[granule の命名規則](Granule-Naming)は命名テンプレートがソースにあり、**`PR` を「PROVISIONAL」と誤記していたのを修正**。[偏波](Polarization)に円偏波を追記（ISCE3 は 8 通りを受け付ける）
