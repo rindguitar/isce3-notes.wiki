@@ -4,7 +4,10 @@ NASA JPL の InSAR / SAR 処理ライブラリ **ISCE3** を触るための用�
 
 各ジャンルをクリックすると開きます。
 
-> 🗺️ **[ドキュメントマップ](Documentation-Map)** — 全47ページが実際にどう繋がっているかの実測。
+> 🚪 **はじめての方は [ISCE3 と NISAR の関係](ISCE3-And-NISAR) から。**
+> ISCE3 が何をするソフトなのか、NISAR とどう繋がっているかを 1 ページにまとめてある。
+
+> 🗺️ **[ドキュメントマップ](Documentation-Map)** — 全49ページが実際にどう繋がっているかの実測。
 > どこから読むか迷ったとき、どのページが孤立しているかを見たいときはこちら。
 
 > 📌 **表記の約束** — ISCE3 の実装や実行で裏を取ったものには **「確認済み」** と書いてある。
@@ -58,6 +61,7 @@ NASA JPL の InSAR / SAR 処理ライブラリ **ISCE3** を触るための用�
 <details>
 <summary><b>ISCE3 と学問分野</b> — 何でできていて、どの学問に立っているか</summary>
 
+- **[ISCE3 と NISAR の関係](ISCE3-And-NISAR)** - **最初に読むページ**・ISCE3は画像を作って地図に貼るまで・ADT/SDSの役割・`isce3`と`nisar`のパッケージ分け
 - **[ISCE3 のサブモジュールとライセンス](ISCE3-Submodules)** - 22モジュールの役割を**実装で確認**・`Topo.h`がrdr2geoの実体・Apache 2.0・輸出管理（EAR99 NLR）
 - **[ISCE3 を支える学問分野](Disciplines)** - 測地学/信号処理/軌道力学ほか・工程と分野の対応・どこから勉強するか
 
@@ -143,6 +147,7 @@ NASA JPL の InSAR / SAR 処理ライブラリ **ISCE3** を触るための用�
 <details>
 <summary>クリックで開閉</summary>
 
+- 2026-09-11: **[ISCE3 と NISAR の関係](ISCE3-And-NISAR)を新設（入口ページ）。** 「ミッション / 運用系 / ソフトウェア」の3層と、`isce3`（汎用）と`nisar`（NISAR固有）のパッケージ分けを軸にした。**ASF のプロダクトは ISCE3 の出力**なので手元で再現できる、という関係もここに集約。よくある勘違いの表つき
 - 2026-09-10: **[参照地形高](Reference-Terrain-Height)を新設。** 製品仕様が「レーダ座標の1次元」と「地図座標の2次元」を `shape` で書き分けていることを確認した（`sourceDataDopplerCentroidTimeLength` と `dopplerCentroidShape`）。ISCE3 に2次元で書く経路は存在せず、**現在の実データは 100% 1 次元**。「2次元化」が①地図座標へ貼る話と②格納形式の話の2つを指すため、分けて記述した
 - 2026-08-30: **公式 GCOV の再現に成功**（有効画素マスク 100.0000% 一致、値の差は保存精度未満）。[runconfig](Runconfig) と [地形補正](Radiometric-Terrain-Correction) を新設。比較の過程で `referenceTerrainHeight` のジオコーディングが全 NaN になるバグを発見
 - 2026-08-30: **NISAR の実プロダクトを初めて取得。** ファイル名の全フィールドを実データの `identification` と照合し、[granule の命名規則](Granule-Naming)を実測ベースに格上げ。**軌道暦の種別だという推定は反証されたので訂正**。[軌道暦](Orbit-Ephemeris)を新設し、[NISAR データの取得](NISAR-Data-Access)に認証と EULA の関門を追記（図も差し替え）
