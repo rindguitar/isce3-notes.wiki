@@ -67,14 +67,46 @@ flowchart LR
 
 各モジュールの役割は [[ISCE3 のサブモジュール|ISCE3-Submodules]] に一覧がある。
 
-## ISCE3 は NISAR 専用ではない
+## 他の衛星はどう扱うか — 「入口で NISAR 形式に変換する」
 
-**別の衛星のデータも扱える**（確認済み: 2026-09-11）。
+⚠️ **「他の衛星にも対応しているから、処理の全段で各衛星に対応している」わけではない。**
+そこは誤解しやすい。実際は逆で、**入口で NISAR 形式に詰め替えてから、
+以降は同じ NISAR のパイプラインに流す**（確認済み: 2026-09-16）。
 
-* `isce3/stripmap/readers/l1/ALOS2/`、`l0raw/ALOS/` — 日本の ALOS / ALOS2 のリーダ
-* 同梱テストデータにも ALOS PALSAR（`ALPSRP…`）や Envisat 由来のものが入っている
+根拠は変換スクリプトの説明文そのもの。
 
-NISAR の処理基盤として開発されているが、**作りは汎用**。
+```
+share/nisar/examples/alos2_to_nisar_l1.py
+  "Package ALOS-2 L1 stripmap data into NISAR L1 RSLC HDF5"
+   ↑ ALOS-2 のデータを NISAR の L1 RSLC 形式に「詰める」
+
+share/nisar/examples/alos_to_nisar_l0b.py
+  "Package ALOS L0 stripmap data into NISAR L0B HDF5"
+```
+
+```mermaid
+flowchart LR
+    ALOS["ALOS / ALOS-2<br/>のデータ"]
+    CONV["変換<br/>alos*_to_nisar_*.py"]
+    NISAR["NISAR 形式<br/>L0B / RSLC"]
+    PIPE["以降は共通の<br/>NISAR パイプライン"]
+
+    ALOS --> CONV --> NISAR --> PIPE
+```
+
+**維持されている主経路は NISAR**（確認済み: 2026-09-16）。
+
+| | 数 |
+|---|---|
+| ctest の総数 | 237 |
+| `nisar` 関連 | **61** |
+| `stripmap`（ALOS 系）関連 | **0** |
+
+`isce3/stripmap/` は `nisar` パッケージからは一度も参照されておらず、
+使われるのは `share/nisar/examples/` の変換スクリプトだけ。
+
+🔑 **だから NISAR 向けの修正を書くとき、他衛星への配慮は要らない。**
+`nisar/products/writers/` の中は NISAR 専用の層。
 
 ## よくある勘違い
 
@@ -85,6 +117,7 @@ NISAR の処理基盤として開発されているが、**作りは汎用**。
 | GCOV を入力にできる | ❌ GCOV は**出力**。動かすには RSLC が要る |
 | NISAR = ISCE3 | ❌ NISAR はミッション、ISCE3 はその処理ソフト |
 | ASF のプロダクトは別のソフト製 | ❌ **ISCE3（を SDS が回したもの）**。だから手元で再現できる |
+| 他衛星対応 = 全段で各衛星に対応 | ❌ **入口で NISAR 形式に変換**し、以降は共通の経路 |
 
 ## 関連ページ
 

@@ -147,6 +147,7 @@ NASA JPL の InSAR / SAR 処理ライブラリ **ISCE3** を触るための用�
 <details>
 <summary>クリックで開閉</summary>
 
+- 2026-09-16: [ISCE3 と NISAR の関係](ISCE3-And-NISAR)の「他衛星」の節を書き直した。**「他の衛星にも対応している」は「全段で各衛星に対応している」ではない。**実際は**入口で NISAR 形式に変換**し、以降は共通の NISAR パイプラインに流す（変換スクリプトの説明文と、ctest 237 件中 stripmap 関連 0 件で確認）
 - 2026-09-11: **[ISCE3 と NISAR の関係](ISCE3-And-NISAR)を新設（入口ページ）。** 「ミッション / 運用系 / ソフトウェア」の3層と、`isce3`（汎用）と`nisar`（NISAR固有）のパッケージ分けを軸にした。**ASF のプロダクトは ISCE3 の出力**なので手元で再現できる、という関係もここに集約。よくある勘違いの表つき
 - 2026-09-10: **[参照地形高](Reference-Terrain-Height)を新設。** 製品仕様が「レーダ座標の1次元」と「地図座標の2次元」を `shape` で書き分けていることを確認した（`sourceDataDopplerCentroidTimeLength` と `dopplerCentroidShape`）。ISCE3 に2次元で書く経路は存在せず、**現在の実データは 100% 1 次元**。「2次元化」が①地図座標へ貼る話と②格納形式の話の2つを指すため、分けて記述した
 - 2026-08-30: **公式 GCOV の再現に成功**（有効画素マスク 100.0000% 一致、値の差は保存精度未満）。[runconfig](Runconfig) と [地形補正](Radiometric-Terrain-Correction) を新設。比較の過程で `referenceTerrainHeight` のジオコーディングが全 NaN になるバグを発見
