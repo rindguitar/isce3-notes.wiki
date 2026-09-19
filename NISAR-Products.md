@@ -56,6 +56,41 @@ GCOV は位相を持たないぶん軽く、中身の解釈も楽なので**最�
 `focus.py` / `gslc.py` / `gcov.py` / `insar.py` などのファイル名が
 上の表のどの段を作るかに対応している（確認済み: 2026-08-28、ディレクトリ一覧）。
 
+## プロダクトの形は仕様 XML で決まる（確認済み: 2026-09-10）
+
+「このデータセットは何次元か」「欠損値は何か」は**製品仕様で決まっており、
+その仕様がリポジトリに同梱されている**。
+
+```
+python/packages/nisar/products/XML/L2/nisar_L2_GCOV.xml
+                                      nisar_L2_GSLC.xml
+                                      nisar_L2_STATIC.xml
+```
+
+各データセットは `shape` で次元を、`annotation` で意味と `_FillValue` を宣言する。
+
+```xml
+<real name="/science/LSAR/GCOV/metadata/.../referenceTerrainHeight"
+      shape="dopplerCentroidShape" width="32">
+  <annotation ... _FillValue="nan" units="meters">
+    Reference terrain height as a function of map coordinates</annotation>
+</real>
+```
+
+`shape` の実体は同じ XML の中に定義があり、`<dimension>` が何個あるかで次元が決まる。
+
+### 🔑 同じ名前でも、場所が違えば形が違う
+
+例えば `referenceTerrainHeight` は 2 か所にあり、**仕様が別の形を与えている**。
+
+| 場所 | shape | 次元 |
+|---|---|---|
+| `metadata/sourceData/...`（L1 からの写し） | `sourceDataDopplerCentroidTimeLength` | 1 次元 |
+| `metadata/processingInformation/parameters/...`（ジオコード済み） | `dopplerCentroidShape` | 2 次元 |
+
+**「この層は本来どうあるべきか」を確かめたいときは、まずこの XML を見る。**
+実データと突き合わせれば、仕様どおりか判断できる。
+
 ## 関連ページ
 
 - [[処理レベルの連鎖|Processing-Chain]]

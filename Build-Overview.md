@@ -69,6 +69,47 @@ ISCE3 本体は `.so` として `~/isce3-build/install/lib/` に置かれる。
 （→ [[環境変数と activate フック|Environment-Variables]]）。
 
 
+## ソース・ビルド・インストール先は別物（確認済み: 2026-09-10）
+
+CMake を使うと**場所が 3 つ**になる。混同すると「直したはずなのに変わらない」が起きる。
+
+| 場所 | 中身 | 作るコマンド |
+|---|---|---|
+| ソース | git 管理下のコード | `git` |
+| ビルドディレクトリ | 中間生成物・テストの実行場所 | `cmake -S … -B …` / `cmake --build` |
+| **インストール先** | **実際に読み込まれるもの**（`.so` と `.py` の複製） | `cmake --install` |
+
+```mermaid
+flowchart LR
+    SRC["ソース<br/>（git の HEAD）"]
+    BUILD["ビルド生成物"]
+    INST["インストール先"]
+    PY["import して使う"]
+
+    SRC -->|"cmake -S -B<br/>（configure）"| BUILD
+    SRC -->|"cmake --build"| BUILD
+    BUILD -->|"cmake --install"| INST
+    INST -->|"PYTHONPATH / LD_LIBRARY_PATH"| PY
+```
+
+**`import` が読むのはインストール先だけ。** ソースを直接読んでいるわけではない。
+ビルドディレクトリの目印は **`CMakeCache.txt`** がある場所。
+
+### ⚠️ 版名は configure 時に確定する
+
+`0.26.0-dev+<コミットハッシュ>` のようにハッシュが付く場合、それは
+**最後に configure したときの HEAD** を指す。**最後にビルドしたソースとは限らない。**
+
+### ⚠️ 更新時刻（mtime）は当てにならない
+
+`cmake --install` は**ソース側の更新時刻を保持する**ので、
+インストール先のほうが古く見えることがある。**中身で比べる。**
+
+```bash
+diff -rq <インストール先> <ソース>
+md5sum <インストール先のファイル> <ソースのファイル>
+```
+
 ## 関連ページ
 
 - [[CMake|CMake]]
