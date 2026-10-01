@@ -121,6 +121,44 @@ ISCE3 は Docker イメージ用にこれを持っている（`tools/` 配下、
 `environment.yml` の緩さを根本的に避けたいなら、こちらへの乗り換えを検討する。
 
 
+## 依存を足す前に `--dry-run` で確かめる（確認済み: 2026-09-29）
+
+`--dry-run` は**何が変わるかの予定を表示するだけ**で、何もインストールしない。
+
+| 見出し | 意味 |
+|---|---|
+| `NEW packages will be INSTALLED` | 新しく入る |
+| `UPDATED` / `DOWNGRADED` | 版が上がる／下がる |
+| `SUPERSEDED` / `REMOVED` | 別のチャネルのものに置き換わる／消える |
+
+見るべきは、**固定している依存（ISCE3 なら `eigen<4` と `pybind11<3`）と、ビルドに関わるもの
+（numpy・GDAL・HDF5・Python・コンパイラ類）が NEW 以外の見出しに出てこないこと**。
+動くと再ビルドが必要になり、テストの基準値との比較も崩れる。
+
+実際に何が変わったかは、あとから履歴で確かめられる（最後の rev を見る）。
+
+```bash
+conda list --revisions
+```
+
+### ⚠️ solver が、あるはずのパッケージを見つけられないとき
+
+conda 26.5.3 の標準の解決役（solver、`libmamba`）が、conda-forge に**ある**パッケージ
+（`whirlwind-insar` 0.10.0）を `PackagesNotFoundInChannelsError` と報告したことがある。
+`conda search` には出ていて、**`--solver classic` を付けると入った**（原因は未特定）。
+
+```bash
+conda install -c conda-forge "<パッケージ>" --solver classic --dry-run
+```
+
+「無い」と言われたら、まず本当に無いのかを確かめる（`conda search`、配布元のファイル一覧）。
+
+### `environment.yml` は後から増える
+
+upstream の `environment.yml` には、あとから依存が足される。環境を作った時点より新しいコードに
+追従すると、**`ModuleNotFoundError` でテストが落ちる**ことがある（2026-09 に 4 本落ちた）。
+追従したら、依存の増減も確かめる。
+
 ## 関連ページ
 
 - [[環境変数と activate フック|Environment-Variables]]

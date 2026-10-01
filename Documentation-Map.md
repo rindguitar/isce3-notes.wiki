@@ -1,6 +1,6 @@
 # ドキュメントマップ
 
-全 49 ページが実際にどう繋がっているかの実測。
+全 50 ページが実際にどう繋がっているかの実測。
 どこから読むか迷ったとき、どのページが孤立しているかを見たいときに使う。
 
 ## 測り方
@@ -11,14 +11,14 @@
 
 | | 数 |
 |---|---|
-| ページ | **49** |
-| リンク（無向） | **108 本** |
+| ページ | **50** |
+| リンク（無向） | **111 本** |
 | 孤立ページ | **なし** |
 | リンク切れ | **なし** |
 
 ジャンルをまたぐ繋がりは **13 通り**（実リンクは 39 本）。
 
-最終測定: 2026-09-11（[[ISCE3 と NISAR の関係|ISCE3-And-NISAR]] を追加した時点）。
+最終測定: 2026-10-01（[[GitHub の issue|GitHub-Issue]] を追加した時点）。
 
 ## ISCE3 の中身 — 全結合になったので図にしない
 
@@ -62,7 +62,7 @@ flowchart LR
     BLD["ビルド<br/>5 ページ"]
     CPP["C++ / Python / CUDA<br/>4 ページ"]
     TST["テスト<br/>5 ページ"]
-    GIT["git と OSS<br/>4 ページ"]
+    GIT["git と OSS<br/>5 ページ"]
     CC["Claude Code<br/>3 ページ"]
 
     ENV ---|"3 本"| BLD
@@ -97,14 +97,16 @@ flowchart LR
 |---|---|---|---|
 | 座標系と観測幾何 | **11** | **22** | 高い |
 | NISAR | 6 | 11 | 高い |
+| git と OSS | **5** | **8** | 高い |
 | ビルド | 5 | 7 | 高い |
 | テスト | 5 | 7 | 高い |
 | SAR / InSAR の基礎 | 6 | 6 | ふつう |
-| git と OSS | 4 | 5 | ふつう |
 | C++ / Python / CUDA | 4 | 4 | ふつう |
 | Claude Code | 3 | 3 | ふつう |
 | ISCE3 と学問分野 | **3** | **3** | ふつう |
 | 環境 | 2 | 1 | 低い |
+
+**git と OSS** は [[GitHub の issue|GitHub-Issue]] の追加で 4 → 5 ページ・内部リンク 5 → 8 本になり、密度が「高い」に上がった（2026-10-01）。
 
 ## よく参照されるページ
 
@@ -113,17 +115,21 @@ flowchart LR
 | 次数 | ページ |
 |---|---|
 | 11 | [[NISAR のプロダクト\|NISAR-Products]] |
-| 10 | [[処理レベルの連鎖\|Processing-Chain]] |
 | 10 | [[rdr2geo / geo2rdr\|Rdr2geo-Geo2rdr]] |
-| 8 | [[ビルドの全体像\|Build-Overview]] |
+| 10 | [[処理レベルの連鎖\|Processing-Chain]] |
 | 8 | [[SAR（合成開口レーダ）\|Synthetic-Aperture-Radar]] |
+| 8 | [[ビルドの全体像\|Build-Overview]] |
 | 7 | [[DEM（数値標高モデル）\|DEM]] |
-| 7 | [[ジオコーディング\|Geocoding]] |
 | 7 | [[NISAR データの取得\|NISAR-Data-Access]] |
-| 7 | [[地形補正（RTC）\|Radiometric-Terrain-Correction]] |
+| 7 | [[ジオコーディング\|Geocoding]] |
+| 7 | [[地形補正（RTC）と後方散乱の正規化\|Radiometric-Terrain-Correction]] |
 | 6 | [[ISCE3 と NISAR の関係\|ISCE3-And-NISAR]] |
+| 6 | [[ISCE3 のサブモジュールとライセンス\|ISCE3-Submodules]] |
 | 6 | [[ISCE3 を支える学問分野\|Disciplines]] |
-| 6 | [[ISCE3 のサブモジュール\|ISCE3-Submodules]] |
+| 6 | [[テストの全体像\|Testing-Overview]] |
+| 6 | [[軌道暦（FOE / NOE / MOE / POE）\|Orbit-Ephemeris]] |
+
+次数 6 以上をすべて載せた（2026-09-11 版の表は 12 行だった）。
 
 ## 更新するとき
 

@@ -84,6 +84,24 @@ Requested (0,42) of size 250x1 on raster of 200x150.
 | 連鎖するテストを確認する | **依存元も正規表現に含める**か、全実行する |
 | 落ちた原因を切り分ける | まず全実行して基準値と比べる（→ [[flaky なテストと切り分け\|Flaky-Tests]]） |
 
+## ⚠️ テストの総数は upstream で変わる（確認済み: 2026-10-01）
+
+upstream に追従すると、**テストが足されて総数が変わる**（ISCE3 では 2026-09 の 1 か月で 237 → 238 → 239）。
+基準値を「〇/〇」の数字だけで覚えていると、総数が増えたのを「自分のテストが増えた」と取り違える。
+
+- 見るべきは**落ちたテストの顔ぶれ**（ISCE3 では既知の `stage_dem` だけ）
+- 総数は `ctest -N` で数えられる。何が増えたかは `git diff <前> <後> -- 'tests/**/CMakeLists.txt'`
+
+## 1 本のテストがどう実行されるかを調べる
+
+```bash
+ctest --test-dir <build> -R '<テスト名>' --show-only=json-v1
+```
+
+出力の JSON に、実行するコマンド（`command`）、環境変数（`ENVIRONMENT`）、
+作業ディレクトリ（`WORKING_DIRECTORY`）、前提テスト（`DEPENDS`）が入っている。
+Python のテストなら、それを手本に **pytest の 1 関数だけ**を同じ環境で走らせられる（pytest の `-k`）。
+
 ## 関連ページ
 
 - [[テストの全体像|Testing-Overview]]

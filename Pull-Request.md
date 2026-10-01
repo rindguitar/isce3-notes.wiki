@@ -88,8 +88,52 @@ gh api repos/<owner>/<repo>/pulls/<n>/requested_reviewers \
 
 **「見てほしいときだけ声をかける」**なら、メンションかレビュー依頼を使う。
 
+## draft PR（確認済み: 2026-10-01）
+
+**「まだ途中です」という印を付けた PR。**中身は普通の PR と同じだが、**draft のあいだはマージできない**。
+
+| 使いどころ | |
+|---|---|
+| 早めに見せて、方向性を確かめたい | 未完成でも出せる |
+| issue と同じ日に修正案を添えたい | 「#402 の修正案」として出し、テスト結果がそろってから draft を外す |
+
+REST で作る場合:
+
+```bash
+gh api repos/<upstream の持ち主>/<repo>/pulls -X POST \
+  -F title=@title.txt -F body=@body.md \
+  -f head='<自分の fork の持ち主>:<ブランチ名>' -f base=develop -F draft=true
+```
+
+- `head` は **`fork の持ち主:ブランチ名`** の形で、fork 側のブランチを指す
+- draft を外すのは、PR の画面の **「Ready for review」** ボタン
+
+### ⚠️ fork からの初めての PR は、CI が承認待ちになる
+
+初めて貢献する人の fork からの PR では、GitHub Actions のワークフローが
+**維持者の承認（Approve and run）があるまで動かない**。状態は `action_required` になる
+（「完了」と表示されるが、実際には何も実行されていない）。
+
+```bash
+SHA=$(gh api repos/<owner>/<repo>/pulls/<番号> --jq .head.sha)
+gh api "repos/<owner>/<repo>/actions/runs?head_sha=$SHA" \
+  --jq '.workflow_runs[] | "\(.name): \(.status) \(.conclusion)"'
+```
+
+こちらでできることは無いので、待つ。**だからこそ、ローカルでテストを済ませてから出す。**
+
+## レビューのあとの直し方
+
+レビューを受けて直したら、**PR の説明文を書き換えるのではなく、新しいコメントで「何を直したか」を伝える。**
+説明文は「最初に何を頼んだか」の記録として残し、やり取りを時系列で追えるようにする。
+
+- 直したコミットを push しただけでは**通知は飛ばない**。コメントを書くか、レビューを再依頼する
+- approve は、レビュー機能ではなく**コメント**（「投稿して OK」など）で来ることもある。
+  その場合、GitHub のレビュー記録は `CHANGES_REQUESTED` のまま残る
+
 ## 関連ページ
 
+- [[GitHub の issue|GitHub-Issue]]
 - [[fork と upstream|Fork-And-Upstream]]
 - [[コード品質のツール|Code-Quality-Tools]]
 - [[テストの全体像|Testing-Overview]]

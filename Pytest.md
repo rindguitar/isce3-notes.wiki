@@ -40,6 +40,19 @@ FAILED .../stage_dem.py::test_dem_description[1.2]
 3 つ並んでいても実質 1 つの問題であることが多い。
 
 
+### 1 つの関数だけ走らせる: `-k`
+
+```bash
+python -m pytest tests/.../gcov.py -k test_run_envisat_1d_reference_terrain_height
+```
+
+`-k` は名前の一部でも絞れる。外れたものは `deselected` と数えられる。
+
+### 合格したテストの出力も見る: `-rP`
+
+ISCE3 の ctest は pytest を `-r apP` 付きで呼んでいる。`P` は**合格したテストの出力も最後に表示する**指定で、
+合格しているのにエラーを出しているテストを見つけるのに使える。
+
 ## 関連ページ
 
 - [[ctest|Ctest]]

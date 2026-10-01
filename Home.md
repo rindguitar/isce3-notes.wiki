@@ -113,6 +113,7 @@ NASA JPL の InSAR / SAR 処理ライブラリ **ISCE3** を触るための用�
 - **[git の基礎](Git-Basics)** - 作業の流れ・よく使う確認コマンド・コミットメッセージ・`.gitignore`
 - **[fork と upstream](Fork-And-Upstream)** - originとupstreamの違い・最新の取り込み方・`--ff-only`
 - **[ブランチとプルリクエスト](Pull-Request)** - 作業ブランチの切り方・ISCE3のブランチ構成・**コアメンバー2名の承認**
+- **[GitHub の issue](GitHub-Issue)** - 冒頭で伝わる書き方・**改行 1 つが `<br>` になる**・`#番号` の相互参照・自動で閉じる書き方
 - **[コード品質のツール](Code-Quality-Tools)** - clang-format / pre-commit / detect-secrets / CI
 
 </details>
@@ -147,6 +148,7 @@ NASA JPL の InSAR / SAR 処理ライブラリ **ISCE3** を触るための用�
 <details>
 <summary>クリックで開閉</summary>
 
+- 2026-10-01: **新規 [GitHub の issue](GitHub-Issue)**（冒頭で伝わる書き方・改行 1 つが `<br>` になる・SHA 付きの permalink・`#番号` の相互参照・自動で閉じる書き方・REST で立てる）。**既存 8 ページに追記**: [プルリクエスト](Pull-Request)に draft PR・fork からの CI は承認待ち・レビュー後はコメントで伝える／[git の基礎](Git-Basics)に `-w` と `--word-diff`・`worktree`・`--force-with-lease`／[fork と upstream](Fork-And-Upstream)に追従したら確かめること／[conda](Conda)に `--dry-run` の読み方・solver が見つけられないとき・`environment.yml` は増える／[ctest](Ctest)に総数は変わる・`--show-only`／[pytest](Pytest)に `-k` と `-rP`／[テストの全体像](Testing-Overview)に回帰テストの作り方／[Claude Code の運用](Claude-Code-Operations)にサブエージェントの報告を確かめる
 - 2026-09-20: **既存 4 ページに追記。**[プルリクエスト](Pull-Request)に**レビューと approve**（保護が無くても approve は使える／ブロックには保護が要る／`gh pr edit` は使えない／通知が飛ぶ条件）。[git の基礎](Git-Basics)に**履歴を掘るコマンド**（`-S` と `-L` は測るものが違う実例つき）と**`.github/` を ignore してはいけない**理由。[ビルドの全体像](Build-Overview)に**ソース／ビルド／インストール先の 3 つの場所**（図つき・版名は configure 時に確定・mtime は当てにならない）。[NISAR のプロダクト](NISAR-Products)に**プロダクトの形は仕様 XML で決まる**
 - 2026-09-16: [参照地形高](Reference-Terrain-Height)に**「1 次元の LUT をどうやって地図に貼るのか」**を追加。距離方向へ引き伸ばして面にする理由と、**2 次元に同じことをすると 3 次元に膨らんで落ちる**ことを実測で示した（`(80,240)` → `(240,19200,1)`）
 - 2026-09-16: [ISCE3 と NISAR の関係](ISCE3-And-NISAR)の「他衛星」の節を書き直した。**「他の衛星にも対応している」は「全段で各衛星に対応している」ではない。**実際は**入口で NISAR 形式に変換**し、以降は共通の NISAR パイプラインに流す（変換スクリプトの説明文と、ctest 237 件中 stripmap 関連 0 件で確認）

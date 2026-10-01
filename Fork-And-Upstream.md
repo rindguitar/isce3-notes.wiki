@@ -48,7 +48,18 @@ ISCE3 の CONTRIBUTING.md はこれを推奨している。
 失敗した場合は自分側にも変更があるということなので、通常の merge に切り替える。
 
 
+## upstream に追従したら確かめること
+
+取り込んだのがコードだけとは限らない。追従のたびに、次の 3 つが変わっていないかを見る。
+
+| 何が変わるか | 確かめ方 | 見落とすと |
+|---|---|---|
+| 依存（`environment.yml`） | `git diff <前> <後> -- environment.yml` | `ModuleNotFoundError` でテストが落ちる |
+| テストの数 | `ctest -N` | 総数の増加を自分の変更と取り違える |
+| 引用していた行番号 | SHA 付きの permalink で引用する | issue の文面が古い行を指す |
+
 ## 関連ページ
 
+- [[GitHub の issue|GitHub-Issue]]
 - [[git の基礎|Git-Basics]]
 - [[プルリクエスト|Pull-Request]]
